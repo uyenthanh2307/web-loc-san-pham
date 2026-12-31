@@ -202,7 +202,7 @@
   <section aria-labelledby="list-h">
     <h2 id="list-h">Bảng xếp hạng sản phẩm</h2>
     <p class="sub">Điểm win tính từ nhu cầu, tăng trưởng, hoa hồng mỗi đơn, độ dễ quay video, đánh giá và mức cạnh tranh.
-       Sản phẩm mẫu bên dưới là số bé lọc ngày 30/12/2026 — trước khi nhập mẫu, kiểm tra lại giá và hoa hồng trong Affiliate Center.</p>
+       Số liệu bên dưới được extension tự cập nhật mỗi ngày — trước khi nhập mẫu, kiểm tra lại giá và hoa hồng trong Affiliate Center.</p>
 
     <div class="toolbar">
       <div class="grow">
@@ -780,8 +780,8 @@ var FIELD_MAP = {
   name:["ten","ten_san_pham","san_pham","name","product","product_name","tieu_de"],
   cat:["ngach","danh_muc","category","cat","nganh"],
   price:["gia","gia_ban","price","gia_vnd"],
-  comm:["hoa_hong","hoa_hong_phan_tram","ty_le_hoa_hong","commission","comm","hoa_hong_percent"],
-  sold:["ban_7_ngay","luot_ban_7_ngay","ban_7d","sold","sold_7d","luot_ban","doanh_so_7_ngay"],
+  comm:["hoa_hong","hoa_hong_phan_tram","ty_le_hoa_hong","commission","comm","hoa_hong_percent","commission_rate"],
+  sold:["ban_7_ngay","luot_ban_7_ngay","ban_7d","sold","sold_7d","luot_ban","doanh_so_7_ngay","sales_7d"],
   growth:["tang_truong","tang","growth","tang_truong_phan_tram","growth_percent"],
   rating:["danh_gia","rating","diem_danh_gia","sao"],
   video:["video","de_quay","video_score"],
@@ -1052,7 +1052,7 @@ render();
     .then(function(res){ if (!res.ok) throw new Error("no-data"); return res.json(); })
     .then(function(payload){
       var rows = Array.isArray(payload) ? payload : (payload.products || []);
-      var clean = rows.map(function(r){ return r && r.name ? r : rowToProduct(r || {}); })
+      var clean = rows.map(function(r){ return rowToProduct(r || {}); })
                       .filter(function(r){ return r && r.name; });
       if (!clean.length) return;
       products = clean;
