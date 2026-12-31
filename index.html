@@ -540,6 +540,13 @@ function scoreOf(p){
   var total = parts.reduce(function(a, b){ return a + b.val; }, 0);
   return { total: Math.round(total), parts: parts };
 }
+function tiktokSearchUrl(p){
+  var q = String(p.name || "")
+    .replace(/【[^】]*】|\[[^\]]*\]/g, " ")
+    .split("|")[0].split("★")[0]
+    .replace(/\s+/g, " ").trim().slice(0, 70);
+  return "https://www.tiktok.com/search?q=" + encodeURIComponent(q);
+}
 function verdict(score){
   if (score >= 80) return {key:"go", label:"Test ngay", cls:"go"};
   if (score >= 68) return {key:"test", label:"Nên test", cls:""};
@@ -677,6 +684,7 @@ function cardHtml(r, rank){
   html += '<div class="card-actions">' +
       '<button class="btn btn-small" type="button" data-action="toggle-detail" data-id="' + esc(p.id) + '">' +
         (expanded[p.id] ? "Thu gọn" : "Chi tiết + hook") + "</button>" +
+      '<a class="btn btn-small" href="' + tiktokSearchUrl(p) + '" target="_blank" rel="noopener">Tìm trên TikTok</a>' +
       '<button class="btn btn-small" type="button" data-action="toggle-compare" data-id="' + esc(p.id) +
         '" aria-pressed="' + inCompare + '">So sánh</button>' +
       '<button class="btn btn-small" type="button" data-action="cycle-status" data-id="' + esc(p.id) + '">Đổi trạng thái</button>' +
