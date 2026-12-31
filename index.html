@@ -544,7 +544,8 @@ function tiktokSearchUrl(p){
   var q = String(p.name || "")
     .replace(/【[^】]*】|\[[^\]]*\]/g, " ")
     .split("|")[0].split("★")[0]
-    .replace(/\s+/g, " ").trim().slice(0, 70);
+    .replace(/\s+/g, " ").trim().slice(0, 60);
+  if (p.shop) q += " " + p.shop;
   return "https://www.tiktok.com/search?q=" + encodeURIComponent(q);
 }
 function verdict(score){
@@ -685,6 +686,7 @@ function cardHtml(r, rank){
       '<button class="btn btn-small" type="button" data-action="toggle-detail" data-id="' + esc(p.id) + '">' +
         (expanded[p.id] ? "Thu gọn" : "Chi tiết + hook") + "</button>" +
       '<a class="btn btn-small" href="' + tiktokSearchUrl(p) + '" target="_blank" rel="noopener">Tìm trên TikTok</a>' +
+      (p.url ? '<a class="btn btn-small" href="' + esc(p.url) + '" target="_blank" rel="noopener">Link shop gốc</a>' : "") +
       '<button class="btn btn-small" type="button" data-action="toggle-compare" data-id="' + esc(p.id) +
         '" aria-pressed="' + inCompare + '">So sánh</button>' +
       '<button class="btn btn-small" type="button" data-action="cycle-status" data-id="' + esc(p.id) + '">Đổi trạng thái</button>' +
@@ -826,7 +828,10 @@ function rowToProduct(raw){
     comp: comp,
     status: "Chưa test",
     note: String(pickField(obj, FIELD_MAP.note) || ""),
-    hook: String(pickField(obj, FIELD_MAP.hook) || "")
+    hook: String(pickField(obj, FIELD_MAP.hook) || ""),
+    shop: String(obj.shop || ""),
+    url: String(obj.url || ""),
+    image: String(obj.image || "")
   };
 }
 function parseDelimited(text){
